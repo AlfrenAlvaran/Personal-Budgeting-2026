@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f7f9;
+  --foreground: #0f172a;
+  --tt-bg: #ffffff;
+  --tt-border: #e2e8f0;
+  --grid: #e2e8f0;
+  --axis: #64748b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #060a13;
+    --foreground: #e5e9f0;
+    --tt-bg: #0f172a;
+    --tt-border: #1e293b;
+    --grid: #1e293b;
+    --axis: #94a3b8;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+.anim-sheet { animation: sheet-in .2s ease-out; }
+.anim-fade { animation: fade-in .15s ease-out; }
+
+@keyframes confetti { 0% { transform: translate(0, -10px) rotate(0); opacity: 1 } 100% { transform: translate(var(--dx, 0), 320px) rotate(540deg); opacity: 0 } }
+.anim-confetti { animation: confetti 1.6s ease-in forwards; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-sheet, .anim-fade, .anim-confetti { animation: none; }
+  .anim-confetti { display: none; }
+}
